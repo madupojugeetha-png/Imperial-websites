@@ -1,6 +1,8 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
-# Plain static HTML site: there is nothing to compile, so no build command is set
-# and the repository root is published as it is.
+# Plain static HTML site with nothing to compile. The build only copies the page
+# to dist/index.html, the name Netlify serves as the home page, so the original
+# file keeps its own name and contents.
 [build]
-  publish = "."
+  command = "mkdir -p dist && cp 'The Imperial Websites (1).html' dist/index.html"
+  publish = "dist"
